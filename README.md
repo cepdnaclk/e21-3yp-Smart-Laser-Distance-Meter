@@ -10,7 +10,9 @@
 ![Three.js](https://img.shields.io/badge/Three.js-3D-000000?logo=threedotjs&logoColor=white)
 
 <p align="center">
-  <img src="docs/images/readme/demo.gif" alt="Measuring a room and viewing it in 3D" width="320">
+  <img src="docs/images/readme/product-shot.jpg" alt="SmartMeasure Pro: the handheld device showing its mode-select menu, a tablet with a floor plan in the app, and the product box" height="480">
+  &nbsp;&nbsp;
+  <img src="docs/images/readme/demo.gif" alt="Measuring a room and viewing it in 3D" height="480">
 </p>
 
 Measuring a room by hand and sketching it on paper is slow, and it's easy to make mistakes. This system replaces the tape measure and notepad. You draw the room shape on your phone, point the device at each wall, and the measured length is applied to the plan automatically. You can then view the room in 3D, add doors, windows and furniture, and export the plan as a PDF or a CAD-ready DXF file.
@@ -129,9 +131,9 @@ For a detailed, file-by-file reference of the whole system, see [ARCHITECTURE.md
 | Custom 3D-printed enclosure | Handheld case for all the components |
 
 <p align="center">
-  <img src="docs/images/readme/device.jpg" alt="Smart Laser Distance Meter: 3D-printed handheld device with OLED screen, five buttons and spirit level" width="300">
+  <img src="docs/images/readme/device-final.jpg" alt="Smart Laser Distance Meter: 3D-printed handheld device with the mode-select menu on its OLED screen, five labelled buttons and a spirit level" width="300">
   &nbsp;&nbsp;
-  <img src="docs/images/readme/device-in-use.jpg" alt="Device in use: laser dot on the wall and live reading on the OLED screen" width="300">
+  <img src="docs/images/readme/device-in-use-final.jpg" alt="Device in use: held against a concrete column on a building site, laser on, OLED showing a 1.23 m result" width="300">
 </p>
 
 ---
