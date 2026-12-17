@@ -1,15 +1,17 @@
 -- Migration 001: Base schema (users, projects, sketch geometry, collaborators).
 -- Reconstructed from the queries in src/routes/*.js. Safe to run on an empty
 -- database; every statement uses IF NOT EXISTS, so re-running is harmless.
+-- All timestamps are TIMESTAMPTZ so they read back correctly whatever time
+-- zone the Node server runs in (projects.updated_at drives sync conflicts).
 -- Run migrations in order:
 --   psql "$DATABASE_URL" -f migrations/001_base_schema.sql
---   psql "$DATABASE_URL" -f migrations/003_project_presence.sql   ... up to 006
+--   psql "$DATABASE_URL" -f migrations/003_project_presence.sql   ... up to 007
 
 CREATE TABLE IF NOT EXISTS users (
   id            SERIAL PRIMARY KEY,
   email         TEXT NOT NULL UNIQUE,
   password_hash TEXT NOT NULL,
-  created_at    TIMESTAMP NOT NULL DEFAULT NOW()
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE IF NOT EXISTS projects (
@@ -18,10 +20,12 @@ CREATE TABLE IF NOT EXISTS projects (
   name        TEXT NOT NULL,
   local_id    INTEGER,
   invite_code TEXT UNIQUE,
-  created_at  TIMESTAMP NOT NULL DEFAULT NOW(),
-  updated_at  TIMESTAMP NOT NULL DEFAULT NOW()
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
-CREATE INDEX IF NOT EXISTS idx_projects_user ON projects (user_id, local_id);
+-- Unique: /sync/upload relies on it (INSERT ... ON CONFLICT) so two uploads
+-- of the same local project at once cannot create two cloud copies.
+CREATE UNIQUE INDEX IF NOT EXISTS uq_projects_user_local ON projects (user_id, local_id);
 
 CREATE TABLE IF NOT EXISTS shapes (
   id          SERIAL PRIMARY KEY,
@@ -82,7 +86,7 @@ CREATE TABLE IF NOT EXISTS project_collaborators (
   role       TEXT NOT NULL DEFAULT 'editor',
   status     TEXT NOT NULL DEFAULT 'pending',
   can_edit   BOOLEAN NOT NULL DEFAULT FALSE,
-  joined_at  TIMESTAMP NOT NULL DEFAULT NOW(),
+  joined_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   UNIQUE (project_id, user_id)
 );
 
@@ -100,3 +104,19 @@ CREATE TABLE IF NOT EXISTS furniture_items (
   width_mm      DOUBLE PRECISION NOT NULL,
   depth_mm      DOUBLE PRECISION NOT NULL
 );
+
+-- Created here so last_seen_at is TIMESTAMPTZ; migration 003 then becomes a no-op.
+CREATE TABLE IF NOT EXISTS project_presence (
+  project_id   INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+  user_id      INTEGER NOT NULL REFERENCES users(id)    ON DELETE CASCADE,
+  last_seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (project_id, user_id)
+);
+
+-- Lookup indexes for upload/download (child rows are fetched by parent id).
+CREATE INDEX IF NOT EXISTS idx_shape_points_shape    ON shape_points (shape_id);
+CREATE INDEX IF NOT EXISTS idx_wall_real_mm_shape    ON wall_real_mm (shape_id);
+CREATE INDEX IF NOT EXISTS idx_wall_angles_shape     ON wall_angles (shape_id);
+CREATE INDEX IF NOT EXISTS idx_wall_lengths_shape    ON wall_lengths (shape_id);
+CREATE INDEX IF NOT EXISTS idx_room_objects_project  ON room_objects (project_id);
+CREATE INDEX IF NOT EXISTS idx_furniture_project     ON furniture_items (project_id);

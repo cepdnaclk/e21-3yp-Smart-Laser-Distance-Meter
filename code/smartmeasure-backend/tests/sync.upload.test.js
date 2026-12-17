@@ -108,6 +108,37 @@ describe('POST /sync/upload', () => {
     expect(res.body.cloud_project_id).toBe(100);
   });
 
+  test('concurrent upload already inserted the project -> reuses it and replaces its contents', async () => {
+    // The lookup finds nothing, but by the time we INSERT, a parallel upload of
+    // the same local project has committed: ON CONFLICT returns its row with
+    // inserted = false, so no second cloud copy is created.
+    const client = makeClient({ existingProject: null });
+    const baseQuery = client.query.getMockImplementation();
+    client.query.mockImplementation(async (sql, params) => {
+      if (sql.startsWith('INSERT INTO projects')) {
+        expect(sql).toContain('ON CONFLICT (user_id, local_id)');
+        return { rows: [{ id: 42, inserted: false }] };
+      }
+      return baseQuery(sql, params);
+    });
+    pool.connect.mockResolvedValueOnce(client);
+
+    const res = await request(app)
+      .post('/sync/upload')
+      .send({
+        project: { local_id: 'local-1', name: 'Room A' },
+        shapes: [makeShape()],
+        roomObjects: [],
+        furnitureItems: [],
+      });
+
+    expect(res.status).toBe(200);
+    expect(res.body.cloud_project_id).toBe(42);
+    const sqls = client.query.mock.calls.map(([sql]) => sql);
+    expect(sqls.some((s) => s.startsWith('DELETE FROM shapes'))).toBe(true);
+    expect(sqls).toContain('COMMIT');
+  });
+
   test('valid existing project, same local_id -> 200 OK, project updated', async () => {
     pool.connect.mockResolvedValueOnce(
       makeClient({ existingProject: { id: 55, updated_at: null }, ownerId: 1 })
