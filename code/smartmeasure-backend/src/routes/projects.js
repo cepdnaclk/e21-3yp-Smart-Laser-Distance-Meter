@@ -1,6 +1,8 @@
 const express = require('express');
 const pool = require('../db/db');
 const authMiddleware = require('../middleware/auth_middleware');
+const { withUniqueInviteCode, hideInviteCode } = require('../utils/invite_code');
+const { normalizeEmail } = require('../utils/email');
 
 const router = express.Router();
 
@@ -30,14 +32,11 @@ router.post('/', async (req, res) => {
       return res.status(400).json({ error: 'Project name is required' });
     }
 
-    const inviteCode = Math.random().toString(36).substring(2, 6).toUpperCase() +
-                       Math.random().toString(36).substring(2, 6).toUpperCase();
-
-    const result = await pool.query(
+    const result = await withUniqueInviteCode((inviteCode) => pool.query(
       `INSERT INTO projects (user_id, name, local_id, invite_code)
        VALUES ($1, $2, $3, $4) RETURNING *`,
       [req.user.userId, name, local_id, inviteCode]
-    );
+    ));
 
     res.status(201).json(result.rows[0]);
   } catch (err) {
@@ -58,7 +57,8 @@ router.get('/shared', async (req, res) => {
        ORDER BY p.updated_at DESC`,
       [req.user.userId]
     );
-    res.json(result.rows);
+    // The caller is a collaborator here, never the owner: no invite codes.
+    res.json(result.rows.map((p) => hideInviteCode(p, req.user.userId)));
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Server error' });
@@ -183,7 +183,7 @@ router.patch('/:id/edit-access', async (req, res) => {
     }
     // Find collaborator by email
     const userResult = await pool.query(
-      'SELECT id FROM users WHERE email = $1', [email]
+      'SELECT id FROM users WHERE lower(email) = $1', [normalizeEmail(email)]
     );
     if (userResult.rows.length === 0) {
       return res.status(404).json({ error: 'User not found' });

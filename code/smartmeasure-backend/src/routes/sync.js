@@ -1,6 +1,7 @@
 const express = require('express');
 const pool = require('../db/db');
 const authMiddleware = require('../middleware/auth_middleware');
+const { withUniqueInviteCode, hideInviteCode } = require('../utils/invite_code');
 
 const router = express.Router();
 
@@ -90,13 +91,11 @@ router.post('/upload', async (req, res) => {
       await client.query('DELETE FROM room_objects    WHERE project_id = $1', [cloudProjectId]);
       await client.query('DELETE FROM furniture_items WHERE project_id = $1', [cloudProjectId]);
     } else {
-      const inviteCode = Math.random().toString(36).substring(2, 6).toUpperCase() +
-                         Math.random().toString(36).substring(2, 6).toUpperCase();
-      const projectResult = await client.query(
+      const projectResult = await withUniqueInviteCode((inviteCode) => client.query(
         `INSERT INTO projects (user_id, name, local_id, invite_code, updated_at)
          VALUES ($1, $2, $3, $4, NOW()) RETURNING id`,
         [req.user.userId, project.name, project.local_id, inviteCode]
-      );
+      ), client);
       cloudProjectId = projectResult.rows[0].id;
     }
 
@@ -284,7 +283,7 @@ router.get('/download/:projectId', async (req, res) => {
     );
 
     res.json({
-      project: projectResult.rows[0],
+      project: hideInviteCode(projectResult.rows[0], req.user.userId),
       shapes: shapesWithData,
       roomObjects: objectsResult.rows,
       furnitureItems: furnitureResult.rows,
@@ -320,7 +319,7 @@ router.get('/updates/:projectId', async (req, res) => {
       return res.status(404).json({ error: 'Access denied' });
     }
 
-    const project = accessCheck.rows[0];
+    const project = hideInviteCode(accessCheck.rows[0], req.user.userId);
     if (since && project.updated_at) {
       const serverTime = new Date(project.updated_at).getTime();
       const clientTime = new Date(since).getTime();
