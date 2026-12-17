@@ -34,7 +34,7 @@ npm run dev     # Development server with nodemon hot-reload
 npm start       # Production server (node src/app.js)
 ```
 
-Backend requires a `.env` file with PostgreSQL connection string and JWT secret. Database migrations are SQL files under `code/smartmeasure-backend/src/db/migrations/`.
+Backend requires a `.env` file with PostgreSQL connection string and JWT secret. Database migrations are SQL files under `code/smartmeasure-backend/migrations/`; run them in numeric order with `psql "$DATABASE_URL" -f <file>` (there is no 002; 001 builds a fresh database, 007 upgrades older ones and is required by `/sync/upload`).
 
 ### Firmware (`firmware/`)
 
