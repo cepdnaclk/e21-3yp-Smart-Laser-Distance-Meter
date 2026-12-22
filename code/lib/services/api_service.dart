@@ -6,7 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class ApiService {
-  static const String baseUrl = 'http://13.214.196.211:3000';
+  static const String baseUrl = 'http://16.4.177.73:3000';
 
   static const _storage = FlutterSecureStorage();
 
