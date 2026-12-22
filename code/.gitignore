@@ -1,6 +1,8 @@
 # Miscellaneous
 *.class
 *.lock
+# ...but commit the app's pubspec.lock so every build uses the same, tested package versions.
+!/pubspec.lock
 *.log
 *.pyc
 *.swp
