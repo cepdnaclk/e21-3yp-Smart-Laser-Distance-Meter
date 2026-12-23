@@ -4,668 +4,285 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>SmartMeasure Pro — Smart Laser Distance Meter</title>
-<meta name="description" content="SmartMeasure Pro: a handheld laser distance meter paired with a mobile app for instant floor-plan sketching, 3D visualization, and cloud collaboration." />
-
+<meta name="description" content="SmartMeasure Pro: a handheld LiDAR distance meter and Android app that turn laser measurements into 2D and 3D floor plans. A 3rd year project, University of Peradeniya." />
+<meta property="og:title" content="SmartMeasure Pro — a laser meter that draws your floor plan" />
+<meta property="og:description" content="Point, press, done. Measurements go over Bluetooth to the app and the floor plan builds itself." />
+<meta property="og:image" content="https://cepdnaclk.github.io/e21-3yp-Smart-Laser-Distance-Meter/assets/images/v2/product-shot.jpg" />
+<meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
-<!-- ============ NAV ============ -->
+<div class="progress" aria-hidden="true"><span></span></div>
+
 <header class="nav">
   <div class="wrap nav__inner">
-    <a href="#top" class="nav__brand">SmartMeasure <span class="mono">PRO</span></a>
-    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <ul class="nav__links" id="navLinks">
-      <li><a href="#intro">Overview</a></li>
-      <li><a href="#features">Features</a></li>
-      <li><a href="#hardware">Hardware</a></li>
-      <li><a href="#architecture">Architecture</a></li>
-      <li><a href="#audience">Who it's for</a></li>
-      <li><a href="#guide">How it works</a></li>
-      <li><a href="#team">Team</a></li>
-      <li><a href="#download" class="nav__cta">Get the app</a></li>
-    </ul>
+    <a href="#top" class="brand"><span class="brand__dot"></span>SmartMeasure <b>Pro</b></a>
+    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <nav>
+      <ul class="nav__links">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#device">Device</a></li>
+        <li><a href="#app">App</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#guide">Guide</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#download" class="btn btn--sm btn--primary">Get the app</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
 
 <main id="top">
 
-  <!-- ============ 1. INTRO ============ -->
-  <section class="hero" id="intro">
-    <div class="wrap">
-      <div class="hero__grid">
-        <div>
-          <div class="hero__eyebrow">
-            <span class="crosshair"></span>
-            <span class="mono">3RD YEAR PROJECT — UNIVERSITY OF PERADENIYA</span>
-          </div>
-          <h1>Measure a room in seconds. Sketch it in real time.</h1>
-          <p class="lead">
-            SmartMeasure Pro is a small handheld device that measures distance with a laser.
-            It connects to a mobile app, so every measurement is instantly drawn on a floor
-            plan. No tape measure. No paper sketches. Just point, measure, and see your room
-            take shape on your phone.
-          </p>
-          <div class="hero__actions">
-            <a href="#features" class="btn btn--primary">Explore features</a>
-            <a href="#download" class="btn btn--outline">Download the app</a>
-          </div>
-        </div>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__grid-bg" aria-hidden="true"></div>
+  <div class="wrap hero__inner">
+    <div class="hero__text reveal">
+      <span class="eyebrow">3rd Year Project · University of Peradeniya</span>
+      <h1>A laser meter that <span class="hl">draws your floor plan.</span></h1>
+      <p class="lead">SmartMeasure Pro is a handheld LiDAR distance meter paired with an Android app. Point it at a wall and press one button: the length goes to your phone over Bluetooth, and the plan builds itself. No tape measure, no notepad, no redrawing.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="https://github.com/cepdnaclk/e21-3yp-Smart-Laser-Distance-Meter/releases/latest" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16" /></svg>Download for Android</a>
+        <a class="btn btn--ghost" href="#how">See how it works</a>
+      </div>
+      <dl class="stats">
+        <div><dt><span data-count="8">0</span> m</dt><dd>LiDAR range</dd></div>
+        <div><dt><span data-count="31">0</span></dt><dd>furniture types</dd></div>
+        <div><dt>2D + 3D</dt><dd>floor plans</dd></div>
+        <div><dt>PDF · DXF</dt><dd>exports</dd></div>
+      </dl>
+    </div>
+    <div class="hero__visual reveal">
+      <div class="hero__photo"><img src="assets/images/v2/product-shot.jpg" alt="The SmartMeasure Pro device next to a tablet showing a floor plan, and the product box" /></div>
+      <div class="float float--a"><span class="pulse"></span><div><b>Bluetooth LE</b><small>Device connected</small></div></div>
+      <div class="float float--b"><span class="float__ico">✓</span><div><b>Wall measured</b><small>Plan updated</small></div></div>
+    </div>
+  </div>
+</section>
 
-        <div class="carousel" aria-label="Device and app photos">
-          <div class="carousel__track">
-            <div class="carousel__slide">
-              <img src="assets/images/intro-1.jpeg" alt="SmartMeasure Pro handheld device" />
-            </div>
-            <div class="carousel__slide">
-              <img src="assets/images/intro-2.jpeg" alt="SmartMeasure Pro mobile app interface" />
-            </div>
-          </div>
-          <button class="carousel__arrow carousel__arrow--prev" aria-label="Previous image">‹</button>
-          <button class="carousel__arrow carousel__arrow--next" aria-label="Next image">›</button>
-          <div class="carousel__dots"></div>
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="wrap">
+    <header class="section__head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Point. Press. <span class="hl">Done.</span></h2>
+      <p>The hardware measures, the app draws. Tap a step to see it.</p>
+    </header>
+    <div class="steps reveal">
+      <div class="steps__tabs" role="tablist">
+        <button class="step is-active" role="tab" data-step="0"><span class="step__n">01</span><span><b>Point &amp; press</b><small>Aim at a wall and press MEAS. The laser measures in under a second.</small></span></button>
+        <button class="step" role="tab" data-step="1"><span class="step__n">02</span><span><b>It lands in the app</b><small>The reading travels over Bluetooth and attaches to the wall you're drawing.</small></span></button>
+        <button class="step" role="tab" data-step="2"><span class="step__n">03</span><span><b>Your plan is done</b><small>Areas calculate themselves. View it in 3D or export to PDF or AutoCAD.</small></span></button>
+      </div>
+      <div class="steps__stage">
+        <figure class="stage is-active" data-stage="0"><img src="assets/images/v2/device-in-use-final.jpg" alt="Measuring a concrete wall with the SmartMeasure Pro device" loading="lazy" /></figure>
+        <figure class="stage stage--phone" data-stage="1"><div class="phone"><img src="assets/images/v2/demo.gif" alt="Screen recording: measuring a room in the app and viewing it in 3D" loading="lazy" /></div></figure>
+        <figure class="stage stage--phone" data-stage="2"><div class="phone"><img src="assets/images/v2/app-3d-view.jpg" alt="3D view of a measured room in the app" loading="lazy" /></div></figure>
+      </div>
+    </div>
+    <div class="compare reveal">
+      <div class="compare__head">
+        <h3>Why it matters</h3>
+        <div class="switch" role="group" aria-label="Compare">
+          <button class="switch__btn" data-mode="old">The old way</button>
+          <button class="switch__btn is-active" data-mode="new">SmartMeasure Pro</button>
+        </div>
+      </div>
+      <ul class="compare__list" data-mode="new">
+        <li><span class="old">Tape measure and notepad</span><span class="new">One-handed laser shot</span></li>
+        <li><span class="old">Two people to hold the tape</span><span class="new">One person is enough</span></li>
+        <li><span class="old">Numbers copied by hand</span><span class="new">Sent to the app automatically</span></li>
+        <li><span class="old">Plan redrawn later</span><span class="new">PDF and AutoCAD DXF on the spot</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DEVICE -->
+<section class="section section--tint" id="device">
+  <div class="wrap">
+    <header class="section__head reveal">
+      <span class="eyebrow">Part 01 — The device</span>
+      <h2>Explore the hardware</h2>
+      <p>Designed, wired and 3D-printed by our team. Tap a dot on the device.</p>
+    </header>
+    <div class="explorer reveal">
+      <div class="explorer__img">
+        <img src="assets/images/v2/device-final.jpg" alt="The SmartMeasure Pro handheld device" loading="lazy" />
+        <button class="hot" style="left:56%;top:20%" data-hot="0" aria-label="LiDAR sensor"><span>1</span></button>
+        <button class="hot is-active" style="left:55%;top:39%" data-hot="1" aria-label="OLED display"><span>2</span></button>
+        <button class="hot" style="left:23%;top:43%" data-hot="2" aria-label="Spirit level"><span>3</span></button>
+        <button class="hot" style="left:55%;top:67%" data-hot="3" aria-label="Measure button"><span>4</span></button>
+        <button class="hot" style="left:64%;top:57%" data-hot="4" aria-label="Power button"><span>5</span></button>
+      </div>
+      <div class="explorer__info">
+        <article class="info" data-info="0"><span class="info__k">01 · Sensor</span><h3>TF-Luna LiDAR</h3><p>A time-of-flight laser sensor that measures distances up to 8 m. Out-of-range or unsteady readings are rejected, so the app never receives a wrong number.</p></article>
+        <article class="info is-active" data-info="1"><span class="info__k">02 · Display</span><h3>OLED screen</h3><p>A 0.96" display shows the mode menu, live readings and saved history, so you can check every measurement before moving on.</p></article>
+        <article class="info" data-info="2"><span class="info__k">03 · Alignment</span><h3>Spirit level</h3><p>A bubble level on the side keeps each shot straight, for readings you can trust.</p></article>
+        <article class="info" data-info="3"><span class="info__k">04 · Controls</span><h3>One-press measuring</h3><p>Press MEAS and the reading appears on the device and, in Bluetooth mode, on the selected wall in the app. A buzzer confirms every successful measurement.</p></article>
+        <article class="info" data-info="4"><span class="info__k">05 · Power</span><h3>Rechargeable, two modes</h3><p>A Li-Po battery charges over USB-C. Use it with the app over Bluetooth, or on its own: readings are saved to a micro-SD card.</p></article>
+        <ul class="specs">
+          <li><b>ESP32</b><span>Bluetooth LE microcontroller</span></li>
+          <li><b>TF-Luna</b><span>LiDAR, up to 8 m</span></li>
+          <li><b>OLED</b><span>0.96" SPI display</span></li>
+          <li><b>micro-SD</b><span>Reading history (CSV)</span></li>
+          <li><b>Li-Po</b><span>USB-C charging</span></li>
+          <li><b>Buzzer</b><span>Audio feedback</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP -->
+<section class="section" id="app">
+  <div class="wrap">
+    <header class="section__head reveal">
+      <span class="eyebrow">Part 02 — The app</span>
+      <h2>From a sketch to a <span class="hl">3D room</span></h2>
+      <p>A complete floor-plan tool for Android. It works with the device, or on its own: just type the wall lengths in.</p>
+    </header>
+    <div class="app reveal">
+      <div class="app__tabs" role="tablist">
+        <button class="tab is-active" data-tab="0">Sketch</button>
+        <button class="tab" data-tab="1">Multi-room</button>
+        <button class="tab" data-tab="2">3D view</button>
+        <button class="tab" data-tab="3">PDF export</button>
+        <button class="tab" data-tab="4">DXF export</button>
+        <button class="tab" data-tab="5">Collaborate</button>
+      </div>
+      <div class="app__body">
+        <div class="phone phone--lg">
+          <img class="screen is-active" data-screen="0" src="assets/images/v2/app-2d-plan.jpg" alt="Sketching a room in the app" loading="lazy" />
+          <img class="screen" data-screen="1" src="assets/images/v2/app-multi-room.jpg" alt="A multi-room floor plan" loading="lazy" />
+          <img class="screen" data-screen="2" src="assets/images/v2/app-3d-view.jpg" alt="Interactive 3D view" loading="lazy" />
+          <img class="screen" data-screen="3" src="assets/images/v2/app-export-pdf.jpg" alt="PDF export screen" loading="lazy" />
+          <img class="screen" data-screen="4" src="assets/images/v2/app-export-dxf.jpg" alt="AutoCAD DXF export screen" loading="lazy" />
+          <img class="screen" data-screen="5" src="assets/images/feature-cloud-1.jpeg" alt="Joining a shared project with an invite code" loading="lazy" />
+        </div>
+        <div class="app__copy">
+          <article class="copy is-active" data-copy="0"><span class="eyebrow">Drawing your room</span><h3>Tap the corners, the walls appear</h3><p>Place each corner and the walls draw themselves. Point the device at a wall and press once: the measurement attaches to that wall and it turns green.</p><ul class="ticks"><li>Walls snap to straight angles</li><li>Undo and redo as often as you need</li><li>Doors and windows with real sizes</li></ul></article>
+          <article class="copy" data-copy="1"><span class="eyebrow">Whole buildings</span><h3>Several connected rooms in one project</h3><p>Draw room after room in the same plan. Floor area and perimeter calculate themselves as you measure, with nothing to work out by hand.</p><ul class="ticks"><li>Automatic areas</li><li>31 furniture types</li><li>Works with no internet</li></ul></article>
+          <article class="copy" data-copy="2"><span class="eyebrow">See it before you build</span><h3>Walk around the room in 3D</h3><p>Your flat plan becomes a 3D room. Drag to rotate, pinch to zoom, set the real wall height, and drop in furniture to see how the space works.</p><ul class="ticks"><li>Walls, doors and windows in 3D</li><li>Real furniture models</li><li>Rendered with Three.js</li></ul></article>
+          <article class="copy" data-copy="3"><span class="eyebrow">Ready to send</span><h3>Turn your plan into a report</h3><p>Export a PDF floor-plan guide with a cover, an overview and a page for every room, then share it by email or WhatsApp straight from your phone.</p></article>
+          <article class="copy" data-copy="4"><span class="eyebrow">Opens in AutoCAD</span><h3>Send it straight to an architect</h3><p>Export the same plan as a DXF file, the format professional drawing software uses, so an architect can keep working instead of redrawing it from notes.</p></article>
+          <article class="copy" data-copy="5"><span class="eyebrow">Work as a team</span><h3>Share a project with a code</h3><p>Back your projects up to the cloud and share a short invite code. The owner decides who can view and who can edit, and changes show up on every phone.</p><ul class="ticks"><li>Offline-first, syncs later</li><li>View or edit access</li><li>See who's working on it now</li></ul></article>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-    <!-- ============ HOW IT WORKS — 3 STEP EXPLAINER ============ -->
-  <section class="explainer">
-    <div class="wrap">
-            <div class="explainer__intro">
-        <h2>Two devices. One workflow.</h2>
-        <p>The hardware measures. The app draws. Together they replace a tape measure,
-        a notepad, and hours of redrawing.</p>
-      </div>
-
-
-
-      <div class="explainer__flow">
-        <div class="flow-step">
-          <span class="flow-step__num mono">01</span>
-          <h3>Point &amp; press</h3>
-          <p>Aim the handheld device at a wall and press one button. The laser measures
-          the distance in under a second.</p>
-          <span class="flow-step__tag mono">HARDWARE</span>
-        </div>
-
-        <div class="flow-arrow" aria-hidden="true">→</div>
-
-        <div class="flow-step">
-          <span class="flow-step__num mono">02</span>
-          <h3>It lands in the app</h3>
-          <p>The measurement travels over Bluetooth instantly and attaches itself to the
-          wall you're drawing — no typing, no writing it down.</p>
-          <span class="flow-step__tag mono">BLUETOOTH</span>
-        </div>
-
-        <div class="flow-arrow" aria-hidden="true">→</div>
-
-        <div class="flow-step">
-          <span class="flow-step__num mono">03</span>
-          <h3>Your plan is done</h3>
-          <p>Area, perimeter and volume calculate themselves. Export to PDF or AutoCAD,
-          or view the finished room in 3D.</p>
-          <span class="flow-step__tag mono">MOBILE APP</span>
-        </div>
-      </div>
-
-      <div class="explainer__image">
-        <img src="assets/images/workflow-3steps.jpg" alt="Three steps: point and press the device, the measurement lands in the app, your floor plan is done" />
-      </div>
-
-
-
+<!-- ARCHITECTURE -->
+<section class="section section--navy" id="architecture">
+  <div class="wrap">
+    <header class="section__head reveal">
+      <span class="eyebrow eyebrow--light">System design</span>
+      <h2>Built end to end</h2>
+      <p>Hardware, firmware, mobile app and cloud: each layer handles a clear part of the system.</p>
+    </header>
+    <div class="arch reveal">
+      <div class="arch__node"><span class="arch__k">Device</span><h3>ESP32 firmware</h3><ul><li>C++ · PlatformIO</li><li>TF-Luna LiDAR, OLED, SD</li><li>Bluetooth LE GATT</li></ul></div>
+      <div class="arch__link"><span>BLE</span></div>
+      <div class="arch__node"><span class="arch__k">Tier 1 · App</span><h3>Flutter app</h3><ul><li>Sketch canvas, 3D (Three.js)</li><li>SQLite, offline-first</li><li>PDF and DXF export</li></ul></div>
+      <div class="arch__link"><span>REST · JWT</span></div>
+      <div class="arch__node"><span class="arch__k">Tier 2 · Server</span><h3>Node.js + Express</h3><ul><li>Auth with bcrypt + JWT</li><li>Sync, sharing, presence</li><li>Hosted on AWS EC2</li></ul></div>
+      <div class="arch__link"><span>SQL</span></div>
+      <div class="arch__node"><span class="arch__k">Tier 3 · Data</span><h3>PostgreSQL</h3><ul><li>Users and collaborators</li><li>Rooms and wall measurements</li><li>Doors, windows, furniture</li></ul></div>
     </div>
-  </section>
+  </div>
+</section>
 
-
-
-    <!-- ============ WHY IT MATTERS ============ -->
-  <section class="section--navy">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="crosshair"></span>
-        <div>
-          <h2>Why it matters</h2>
-          <p>The old way of measuring a room, next to the SmartMeasure Pro way.</p>
-        </div>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span class="stat-card__old">4 hrs</span>
-          <span class="stat-card__arrow">→</span>
-          <span class="stat-card__new">20 min</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-card__old">2 people</span>
-          <span class="stat-card__arrow">→</span>
-          <span class="stat-card__new">1 person</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-card__old">Hand sketch</span>
-          <span class="stat-card__arrow">→</span>
-          <span class="stat-card__new">AutoCAD DXF</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-card__old">Errors common</span>
-          <span class="stat-card__arrow">→</span>
-          <span class="stat-card__new">Zero errors</span>
-        </div>
-      </div>
+<!-- AUDIENCE -->
+<section class="section" id="audience">
+  <div class="wrap">
+    <header class="section__head reveal">
+      <span class="eyebrow">Who it's for</span>
+      <h2>For people who measure spaces every day</h2>
+    </header>
+    <div class="cards reveal">
+      <article class="card"><div class="card__img"><img src="assets/images/audience-construction.jpg" alt="" loading="lazy" /></div><h3>Construction workers</h3><p>Accurate site measurements without stretching a tape across a room alone.</p></article>
+      <article class="card"><div class="card__img"><img src="assets/images/audience-interior-designer.jpg" alt="" loading="lazy" /></div><h3>Interior designers</h3><p>Turn a client's room into a floor plan in minutes, with a 3D preview to share ideas early.</p></article>
+      <article class="card"><div class="card__img"><img src="assets/images/audience-architect.jpg" alt="" loading="lazy" /></div><h3>Architects</h3><p>Export straight to DXF and bring real measurements into your CAD workflow.</p></article>
+      <article class="card"><div class="card__img"><img src="assets/images/audience-developer.jpg" alt="" loading="lazy" /></div><h3>Property developers</h3><p>Document layouts fast and keep clear, shareable records for every unit.</p></article>
     </div>
-  </section>
+  </div>
+</section>
 
-    <!-- ============ HARDWARE ARCHITECTURE ============ -->
-  <section class="section--surface" id="hardware">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="crosshair"></span>
-        <div>
-          <h2>Inside the device</h2>
-          <p>Every component that makes a single laser press turn into an instant measurement.</p>
-        </div>
+<!-- DOWNLOAD -->
+<section class="section section--tint" id="download">
+  <div class="wrap">
+    <div class="dl reveal">
+      <div class="dl__text">
+        <span class="eyebrow">Get the app</span>
+        <h2>Try SmartMeasure Pro on Android</h2>
+        <p>Free to try, with or without the device: sketch a room, type in the measurements and view it in 3D.</p>
+        <ul class="dl__meta"><li><b>Version</b>1.1.0</li><li><b>Requires</b>Android 9+</li><li><b>Size</b>≈ 360 MB</li></ul>
+        <a class="btn btn--primary btn--lg" href="https://github.com/cepdnaclk/e21-3yp-Smart-Laser-Distance-Meter/releases/latest" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16" /></svg>Download APK</a>
+        <p class="dl__note">After downloading, open the file and allow <i>Install unknown apps</i> when Android asks. Wi-Fi recommended: the 3D furniture models are included.</p>
       </div>
-
-      <div class="hw-grid">
-        <div class="hw-card">
-          <div class="hw-card__media"><img src="assets/images/hw-esp32.jpg" alt="ESP32 microcontroller" /></div>
-          <span class="hw-card__name mono">ESP32 CP2102</span>
-          <p class="hw-card__desc">Main processor — handles BLE and WiFi.</p>
-        </div>
-        <div class="hw-card">
-          <div class="hw-card__media"><img src="assets/images/hw-lidar.jpg" alt="LiDAR distance sensor" /></div>
-          <span class="hw-card__name mono">LiDAR(UART IIC TF-Luna)</span>
-          <p class="hw-card__desc">Laser distance sensor, 0–8m range.</p>
-        </div>
-        <div class="hw-card">
-          <div class="hw-card__media"><img src="assets/images/hw-oled.jpg" alt="OLED display" /></div>
-          <span class="hw-card__name mono">OLED Display(SPI Serial)</span>
-          <p class="hw-card__desc">0.96" screen — live readings on device.</p>
-        </div>
-        <div class="hw-card">
-          <div class="hw-card__media"><img src="assets/images/hw-battery.jpg" alt="18650 battery pack" /></div>
-          <span class="hw-card__name mono">Li-Po(803040 Lithium li-polimer)</span>
-          <p class="hw-card__desc">Rechargeable portable power.</p>
-        </div>
-      </div>
-
-      <div class="hw-spec-strip">
-        <div class="hw-spec"><span class="hw-spec__label mono">LASER</span> 5mW green ×2, visual alignment</div>
-        <div class="hw-spec"><span class="hw-spec__label mono">CHARGING</span> TP4056 + boost, USB-C, 5V</div>
-        <div class="hw-spec"><span class="hw-spec__label mono">FEEDBACK</span> Buzzer + vibration motor</div>
-        <div class="hw-spec"><span class="hw-spec__label mono">STORAGE</span> SD card, CSV logging (SPI)</div>
-      </div>
+      <div class="dl__qr"><img src="assets/images/v2/qr-download.svg" alt="QR code linking to the download page" /><span>Scan with your phone</span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-    <!-- ============ 2. FEATURES ============ -->
-  <section id="features">
-    <div class="wrap">
-
-      <!-- ===== PART A — HARDWARE DEVICE ===== -->
-      <div class="feature-group">
-        <div class="group-head">
-          <span class="group-head__tag mono">PART 01 — THE DEVICE</span>
-          <h2>What the handheld device does</h2>
-          <p>A small device you hold in one hand. It fires a laser at a wall and tells you
-          exactly how far away it is.</p>
-        </div>
-
-        <div class="cap-grid">
-          <div class="cap-card">
-            <span class="cap-card__title">Measures with a laser</span>
-            <p>Point at a wall and press one button. You get the distance in under a second —
-            up to 10 metres away, accurate to within 1 centimetre.</p>
-          </div>
-          <div class="cap-card">
-            <span class="cap-card__title">Shows the reading instantly</span>
-            <p>A small screen on the device displays the measurement the moment you take it,
-            so you can check it before moving on.</p>
-          </div>
-          <div class="cap-card">
-            <span class="cap-card__title">Buzzes when it works</span>
-            <p>A buzzer sounds on every successful measurement. You don't need to look at the
-            screen to know it worked.</p>
-          </div>
-          <div class="cap-card">
-            <span class="cap-card__title">Works two ways</span>
-            <p>Use it with the app over Bluetooth, or on its own — readings save to an SD card
-            as a file you can open later.</p>
-          </div>
-          <div class="cap-card">
-            <span class="cap-card__title">Rechargeable battery</span>
-            <p>Charges with a standard USB-C cable, the same one your phone uses. No special
-            charger to carry around.</p>
-          </div>
-          <div class="cap-card">
-            <span class="cap-card__title">Never sends bad data</span>
-            <p>If a reading is out of range or unsteady, the device rejects it rather than
-            sending a wrong number to the app.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- ===== PART B — BASIC APP ===== -->
-      <div class="feature-group">
-        <div class="group-head">
-          <span class="group-head__tag mono">PART 02 — THE APP</span>
-          <h2>What the mobile app does</h2>
-          <p>The app turns those measurements into a floor plan while you work. You don't draw
-          anything to scale by hand.</p>
-        </div>
-
-        <div class="feature">
-          <div class="feature__media">
-            <div class="carousel" aria-label="Sketch screen photos">
-              <div class="carousel__track">
-                <div class="carousel__slide"><img src="assets/images/feature-sketch-1.jpeg" alt="Sketch screen — drawing a room outline" /></div>
-                <div class="carousel__slide"><img src="assets/images/feature-sketch-2.jpeg" alt="Sketch screen — wall measurement assigned" /></div>
-              </div>
-              <button class="carousel__arrow carousel__arrow--prev" aria-label="Previous image">‹</button>
-              <button class="carousel__arrow carousel__arrow--next" aria-label="Next image">›</button>
-              <div class="carousel__dots"></div>
-            </div>
-          </div>
-          <div class="feature__text">
-            <span class="feature__label mono">DRAWING YOUR ROOM</span>
-            <h3>Tap the corners, and the walls appear</h3>
-            <p>Tap on the screen to place each corner of the room. Walls draw themselves between
-            the corners. Then point the device at a wall and press once —
-            <strong>that measurement attaches to the wall on screen automatically</strong> and
-            the wall turns green.</p>
-            <ul class="feature__specs">
-              <li>Walls snap to straight angles so your plan stays neat</li>
-              <li>Made a mistake? Undo as many times as you need</li>
-              <li>Add doors and windows with their real width and height</li>
-              <li>Draw several connected rooms in one project</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="basic-strip">
-          <div class="basic-item">
-            <span class="basic-item__title">It does the maths for you</span>
-            <p>Floor area, wall perimeter and room volume all calculate themselves as you
-            measure. Nothing to work out by hand.</p>
-          </div>
-          <div class="basic-item">
-            <span class="basic-item__title">Works with no internet</span>
-            <p>Everything saves on your phone. You can measure a whole building with no signal
-            and sync later when you're back online.</p>
-          </div>
-          <div class="basic-item">
-            <span class="basic-item__title">Easy to start</span>
-            <p>You can skip the login and start measuring straight away. Nothing gets in the way
-            of your first plan.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- ===== PART C — ADVANCED FEATURES ===== -->
-      <div class="feature-group">
-        <div class="group-head">
-          <span class="group-head__tag mono">PART 03 — ADVANCED</span>
-          <h2>What you can do with a finished plan</h2>
-          <p>Once the room is measured, the app turns it into something you can share, send to
-          an architect, or walk through in 3D.</p>
-        </div>
-
-        <!-- PDF -->
-        <div class="feature feature--reverse">
-          <div class="feature__media">
-            <div class="media-frame">
-              <img src="assets/images/feature-pdf.jpeg" alt="PDF floor plan report" />
-            </div>
-          </div>
-          <div class="feature__text">
-            <span class="feature__label mono">01 — PDF EXPORT</span>
-            <span class="feature__badge">Ready to send</span>
-            <h3>Turn your plan into a report</h3>
-            <p>Export the project as a PDF containing the floor plan drawing and a table of every
-            measurement. <strong>Send it to a client through WhatsApp or email straight from your
-            phone.</strong></p>
-          </div>
-        </div>
-
-        <!-- DXF -->
-        <div class="feature">
-          <div class="feature__media">
-            <div class="media-frame">
-              <img src="assets/images/feature-dxf.jpeg" alt="DXF CAD file export" />
-            </div>
-          </div>
-          <div class="feature__text">
-            <span class="feature__label mono">02 — DXF EXPORT</span>
-            <span class="feature__badge">Opens in AutoCAD</span>
-            <h3>Send it straight to an architect</h3>
-            <p>Export the same plan as a DXF file — the format professional drawing software uses.
-            <strong>An architect can open your file and keep working immediately,</strong> instead
-            of redrawing everything from your notes.</p>
-          </div>
-        </div>
-
-        <!-- 3D -->
-        <div class="feature feature--reverse">
-          <div class="feature__media media-split">
-            <div class="carousel" aria-label="3D room visualization photos">
-              <div class="carousel__track">
-                <div class="carousel__slide"><img src="assets/images/feature-3d-1.jpeg" alt="3D visualization of a measured room" /></div>
-                <div class="carousel__slide"><img src="assets/images/feature-3d-2.jpeg" alt="3D visualization with furniture placed" /></div>
-              </div>
-              <button class="carousel__arrow carousel__arrow--prev" aria-label="Previous image">‹</button>
-              <button class="carousel__arrow carousel__arrow--next" aria-label="Next image">›</button>
-              <div class="carousel__dots"></div>
-            </div>
-            <div class="video-frame-vertical">
-              <video src="assets/videos/feature-3d-demo.mp4" muted loop playsinline autoplay controls></video>
-            </div>
-          </div>
-          <div class="feature__text">
-            <span class="feature__label mono">03 — 3D VISUALIZATION</span>
-            <span class="feature__badge">See it before you build</span>
-            <h3>Look around the room on your phone</h3>
-            <p>Your flat plan becomes a real 3D room. Drag to turn it around, pinch to zoom in,
-            and drop in furniture from 28 different types to see how the space will work.
-            <strong>Much easier to show someone than a flat drawing.</strong></p>
-          </div>
-        </div>
-
-        <!-- Cloud -->
-        <div class="feature">
-          <div class="feature__media">
-            <div class="carousel" aria-label="Cloud collaboration photos">
-              <div class="carousel__track">
-                <div class="carousel__slide"><img src="assets/images/feature-cloud-1.jpeg" alt="Sharing a project with an invite code" /></div>
-                <div class="carousel__slide"><img src="assets/images/feature-cloud-2.jpeg" alt="Two collaborators editing the same project" /></div>
-              </div>
-              <button class="carousel__arrow carousel__arrow--prev" aria-label="Previous image">‹</button>
-              <button class="carousel__arrow carousel__arrow--next" aria-label="Next image">›</button>
-              <div class="carousel__dots"></div>
-            </div>
-          </div>
-          <div class="feature__text">
-            <span class="feature__label mono">04 — CLOUD &amp; COLLABORATION</span>
-            <span class="feature__badge">Work as a team</span>
-            <h3>Share a project with a code</h3>
-            <p>Save your project online and give a teammate a short 8-character code. They open
-            the same project on their own phone, and <strong>you both see each other's changes as
-            they happen</strong> — no files to send back and forth.</p>
-          </div>
-        </div>
-      </div>
-
+<!-- GUIDE -->
+<section class="section" id="guide">
+  <div class="wrap wrap--narrow">
+    <header class="section__head reveal">
+      <span class="eyebrow">Step-by-step guide</span>
+      <h2>How to use SmartMeasure Pro</h2>
+      <p>From installing the app to exporting your first floor plan.</p>
+    </header>
+    <div class="guide reveal">
+      <details open><summary><span>01</span>Install and log in</summary><p>Download the APK on your Android phone, open the app, register with your email and password, then log in.</p></details>
+      <details><summary><span>02</span>Turn on the device</summary><p>Hold the power button for 2 seconds until the screen turns on. Press the mode button until it shows Bluetooth mode.</p></details>
+      <details><summary><span>03</span>Connect the device to the app</summary><p>On the home screen tap <b>Start Room Sketch</b>. The Bluetooth screen opens: tap <b>Scan for Devices</b>, select SmartMeasure Pro and tap <b>Connect</b>, then <b>Continue to Sketch</b>.</p></details>
+      <details><summary><span>04</span>Draw your room</summary><p>Tap the grid to place the corners of your room one by one. Walls draw automatically. Tap near the first corner to close the room.</p></details>
+      <details><summary><span>05</span>Measure walls with the device</summary><p>Stand at one end of a wall, point the device at the opposite wall and press the measure button. The distance appears on the device and on the same wall in the app, which turns green. Repeat for each wall.</p></details>
+      <details><summary><span>06</span>Add doors and windows</summary><p>Tap the door or window icon, drag it onto the correct wall, tap it to enter the width and height, then tap Save.</p></details>
+      <details><summary><span>07</span>Add furniture</summary><p>Tap the furniture icon, choose one of 31 items and drag it onto the floor plan.</p></details>
+      <details><summary><span>08</span>View in 3D</summary><p>Tap <b>3D View</b>. Rotate with one finger, zoom with two, and use the height button to set the real wall height.</p></details>
+      <details><summary><span>09</span>Export the floor plan</summary><p>Tap export and choose PDF for a printable document or DXF for a CAD file. Share it by email or WhatsApp.</p></details>
+      <details><summary><span>10</span>Save, back up and share</summary><p>Tap Save to store the project on your phone and the cloud button to back it up. Share the invite code so a teammate can join, and grant edit access if they should make changes.</p></details>
     </div>
-  </section>
+  </div>
+</section>
 
-
-  <!-- ============ 4. ARCHITECTURE ============ -->
-  <section class="section--navy" id="architecture">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="crosshair"></span>
-        <div>
-          <h2>Three-tier architecture</h2>
-          <p>The device, the app, and the cloud each handle a clear part of the system.</p>
-        </div>
-      </div>
-
-      <div class="tiers">
-        <div class="tier">
-          <span class="tier__index mono">TIER 1</span>
-          <h3>Frontend — Mobile App</h3>
-          <ul>
-            <li>Flutter (Dart) — cross-platform app</li>
-            <li>Bluetooth Low Energy — device connection</li>
-            <li>Sketch canvas, 3D visualization</li>
-            <li>PDF and DXF export</li>
-          </ul>
-        </div>
-        <div class="tier">
-          <span class="tier__index mono">TIER 2</span>
-          <h3>Backend — Cloud Server</h3>
-          <ul>
-            <li>Node.js + Express.js — REST API</li>
-            <li>JWT — user authentication</li>
-            <li>bcrypt — password hashing</li>
-            <li>Hosted on AWS EC2</li>
-            <li>Handles project sync and sharing</li>
-          </ul>
-        </div>
-        <div class="tier">
-          <span class="tier__index mono">TIER 3</span>
-          <h3>Database</h3>
-          <ul>
-            <li>PostgreSQL</li>
-            <li>SQLite — offline project storage</li>
-            <li>Users, projects, and collaborators</li>
-            <li>Room shapes and wall measurements</li>
-            <li>Doors and windows data</li>
-          </ul>
-        </div>
-      </div>
+<!-- TEAM -->
+<section class="section section--tint" id="team">
+  <div class="wrap">
+    <header class="section__head reveal">
+      <span class="eyebrow">Team</span>
+      <h2>Built by four students</h2>
+      <p>Department of Computer Engineering, Faculty of Engineering, University of Peradeniya.</p>
+    </header>
+    <div class="team reveal">
+      <div class="member"><span class="avatar">RC</span><b>Ridmal Chamod</b></div>
+      <div class="member"><span class="avatar">VK</span><b>Venuka Kalana</b></div>
+      <div class="member"><span class="avatar">DV</span><b>Dilumi Vindya</b></div>
+      <div class="member"><span class="avatar">RR</span><b>Ravindu Rashmika</b></div>
     </div>
-  </section>
-
-  <!-- ============ 5. TARGET AUDIENCE ============ -->
-  <section class="section--surface" id="audience">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="crosshair"></span>
-        <div>
-          <h2>Who it's for</h2>
-          <p>Built for the people who measure spaces as part of their everyday work.</p>
-        </div>
-      </div>
-
-      <div class="audience-grid">
-        <div class="audience-card">
-          <div class="audience-card__media">
-            <img src="assets/images/audience-construction.jpg" alt="Construction worker" />
-          </div>
-          <h3>Construction workers</h3>
-          <p>Get accurate site measurements quickly, without stretching a tape measure
-          across a room alone.</p>
-        </div>
-        <div class="audience-card">
-          <div class="audience-card__media">
-            <img src="assets/images/audience-interior-designer.jpg" alt="Interior designer" />
-          </div>
-          <h3>Interior designers</h3>
-          <p>Turn a client's room into a floor plan in minutes, complete with a 3D preview
-          to share ideas early.</p>
-        </div>
-        <div class="audience-card">
-          <div class="audience-card__media">
-            <img src="assets/images/audience-architect.jpg" alt="Architect" />
-          </div>
-          <h3>Architects</h3>
-          <p>Export straight to DXF and bring real measurements into your CAD workflow
-          without redrawing anything.</p>
-        </div>
-        <div class="audience-card">
-          <div class="audience-card__media">
-            <img src="assets/images/audience-developer.jpg" alt="Property developer" />
-          </div>
-          <h3>Property developers</h3>
-          <p>Document a property's layout fast, and keep clear, shareable records for every
-          unit.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  
-
-  <!-- ============ 7. DOWNLOAD ============ -->
-  <section class="section--surface" id="download">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="crosshair"></span>
-        <div>
-          <h2>Get the app</h2>
-          <p>Download the Android app and pair it with your SmartMeasure Pro device.</p>
-        </div>
-      </div>
-
-      <div class="download-box">
-        <div>
-          <h3 style="margin-bottom:0.3rem;">SmartMeasure Pro — Android APK</h3>
-          <div class="download-box__meta">
-            <span>Version 1.1.0</span>
-            <span>Android 8.0+</span>
-          </div>
-        </div>
-        <a href="https://github.com/cepdnaclk/e21-3yp-Smart-Laser-Distance-Meter/releases/latest" class="btn btn--primary" target="_blank" rel="noopener">Download APK</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 2. GUIDELINES ============ -->
-  <section class="section--surface" id="guide">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="crosshair"></span>
-        <div>
-          <h2>How to Use SmartMeasure Pro</h2>
-          <p>A step-by-step guide from installing the app to exporting your first floor plan.</p>
-        </div>
-      </div>
-
-      <div class="guide-steps-list">
-        <div class="guide-step">
-          <span class="guide-step__num">01</span>
-          <div class="guide-step__body">
-            <h3 class="guide-step__title">Install and Login</h3>
-            <p class="guide-step__desc">Download the SmartMeasure Pro APK on your Android phone. Open the app, register with your email and password, then login.</p>
-          </div>
-        </div>
-
-        <div class="guide-step">
-          <span class="guide-step__num">02</span>
-          <div class="guide-step__body">
-            <h3 class="guide-step__title">Turn On the Device</h3>
-            <p class="guide-step__desc">Press and hold the power button on the hardware device for 2 seconds. The screen will turn on. Press the mode button until it shows BLE Mode.</p>
-          </div>
-        </div>
-
-        <div class="guide-step">
-          <span class="guide-step__num">03</span>
-          <div class="guide-step__body">
-            <h3 class="guide-step__title">Connect Device to App</h3>
-            <p class="guide-step__desc">On the home screen tap Start Room Sketch. The Bluetooth screen opens automatically. Tap Scan for Devices, select SmartMeasure Pro from the list, and tap Connect. When connected tap Continue to Sketch.</p>
-          </div>
-        </div>
-
-        <div class="guide-step">
-          <span class="guide-step__num">04</span>
-          <div class="guide-step__body">
-            <h3 class="guide-step__title">Draw Your Room</h3>
-            <p class="guide-step__desc">You will see a grid canvas. Tap on the screen to place corners of your room one by one. Walls will draw automatically between each corner. When finished tap near the first corner to close the room.</p>
-          </div>
-        </div>
-
-        <div class="guide-step">
-          <span class="guide-step__num">05</span>
-          <div class="guide-step__body">
-            <h3 class="guide-step__title">Measure Walls with the Device</h3>
-            <p class="guide-step__desc">Stand at one end of a wall. Point the device toward the opposite wall. Press the measure button. The laser fires and the distance appears on the device screen and automatically on the same wall in the app. The wall turns green confirming the real measurement. Repeat for each wall.</p>
-          </div>
-        </div>
-
-        <div class="guide-step">
-          <span class="guide-step__num">06</span>
-          <div class="guide-step__body">
-            <h3 class="guide-step__title">Add Doors and Windows</h3>
-            <p class="guide-step__desc">Tap the door or window icon in the toolbar. Drag and drop it onto the correct wall. Tap on it to enter the width and height measurements in metres. Tap Save.</p>
-          </div>
-        </div>
-
-        <div class="guide-step">
-          <span class="guide-step__num">07</span>
-          <div class="guide-step__body">
-            <h3 class="guide-step__title">Add Furniture</h3>
-            <p class="guide-step__desc">Tap the furniture icon in the toolbar. Choose an item from the list and drag it onto the floor plan to place it.</p>
-          </div>
-        </div>
-
-        <div class="guide-step">
-          <span class="guide-step__num">08</span>
-          <div class="guide-step__body">
-            <h3 class="guide-step__title">View in 3D</h3>
-            <p class="guide-step__desc">Tap the 3D View button. Your room appears as a 3D model with walls, doors, and windows. Use one finger to rotate and two fingers to zoom. Tap the height button to set the real wall height.</p>
-          </div>
-        </div>
-
-        <div class="guide-step">
-          <span class="guide-step__num">09</span>
-          <div class="guide-step__body">
-            <h3 class="guide-step__title">Export the Floor Plan</h3>
-            <p class="guide-step__desc">Tap the export button and choose PDF for a printable document or DXF for a CAD file. Share it directly from your phone by email or WhatsApp.</p>
-          </div>
-        </div>
-
-        <div class="guide-step">
-          <span class="guide-step__num">10</span>
-          <div class="guide-step__body">
-            <h3 class="guide-step__title">Save and Backup</h3>
-            <p class="guide-step__desc">Tap Save to store the project on your phone. Tap the cloud upload button to backup to the cloud. To load a saved project tap My Projects from the home screen.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 8. TEAM ============ -->
-  <section class="section--surface" id="team">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="crosshair"></span>
-        <div>
-          <h2>Team</h2>
-          <p>The four of us behind SmartMeasure Pro.</p>
-        </div>
-      </div>
-
-      <div class="team-grid">
-        <div class="team-card">
-          <div class="team-card__media"><img src="assets/team/ridmal.jpg" alt="Ridmal Chamod" /></div>
-          <h3>Ridmal Chamod</h3>
-          <a href="Mailto: e21065@eng.pdn.ac.lk" class="team-card__email">Email</a>
-        </div>
-        <div class="team-card">
-          <div class="team-card__media"><img src="assets/team/venuka.jpg" alt="Venuka Kalana" /></div>
-          <h3>Venuka Kalana</h3>
-          <a href="Mailto: e21277@eng.pdn.ac.lk" class="team-card__email">Email</a>
-        </div>
-        <div class="team-card">
-          <div class="team-card__media"><img src="assets/team/dilumi.png" alt="Dilumi Vindya" /></div>
-          <h3>Dilumi Vindya</h3>
-          <a href="Mailto: e21068@eng.pdn.ac.lk" class="team-card__email">Email</a>
-        </div>
-        <div class="team-card">
-          <div class="team-card__media"><img src="assets/team/ravindu.jpg" alt="Ravindu Rashmika" /></div>
-          <h3>Ravindu Rashmika</h3>
-          <a href="Mailto: e21325@eng.pdn.ac.lk" class="team-card__email">Email</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
 
 </main>
 
-<!-- ============ FOOTER ============ -->
-<footer class="footer section--navy">
+<footer class="footer">
   <div class="wrap footer__inner">
-    <span class="mono">SmartMeasure Pro — 3YP, Faculty of Engineering, University of Peradeniya</span>
-    <a href="https://github.com/cepdnaclk/e21-3yp-Smart-Laser-Distance-Meter" style="color:#fff;">GitHub →</a>
+    <div><a href="#top" class="brand brand--light"><span class="brand__dot"></span>SmartMeasure <b>Pro</b></a><p>3rd Year Project · Faculty of Engineering, University of Peradeniya</p></div>
+    <ul>
+      <li><a href="https://github.com/cepdnaclk/e21-3yp-Smart-Laser-Distance-Meter" target="_blank" rel="noopener">Source code on GitHub</a></li>
+      <li><a href="https://github.com/cepdnaclk/e21-3yp-Smart-Laser-Distance-Meter/releases/latest" target="_blank" rel="noopener">Download the app</a></li>
+      <li><a href="https://projects.ce.pdn.ac.lk/3yp/e21/Smart-Laser-Distance-Meter/" target="_blank" rel="noopener">CE Projects page</a></li>
+    </ul>
   </div>
 </footer>
 
